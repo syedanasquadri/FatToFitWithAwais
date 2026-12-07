@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { NAME, WHATSAPP_URL, INSTAGRAM, INSTAGRAM_HANDLE, WHATSAPP_DISPLAY } from '../consts';
+
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const ogImage = new URL('/img/og.jpg', Astro.site).toString();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#0B2219" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-gold focus:text-ink focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
+
+  <header class="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-gold/15">
+    <div class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
+      <a href="/" class="font-display text-xl tracking-[0.12em] text-ivory">FAT TO FIT<span class="text-gold"> · 100</span></a>
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="text-sm font-semibold text-gold border border-gold/50 rounded-full px-4 py-2 hover:bg-gold hover:text-ink transition">WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="border-t border-gold/15 bg-ink">
+    <div class="mx-auto max-w-6xl px-5 py-12 grid gap-8 md:grid-cols-3 text-sm">
+      <div>
+        <p class="font-display text-2xl tracking-[0.12em]">FAT TO FIT</p>
+        <p class="mt-2 text-sage">100-Day Challenge by {NAME}</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <a href={INSTAGRAM} target="_blank" rel="noopener" class="text-ivory hover:text-gold">Instagram {INSTAGRAM_HANDLE}</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="text-ivory hover:text-gold">WhatsApp {WHATSAPP_DISPLAY}</a>
+        <a href="/terms" class="text-sage hover:text-gold">Terms</a>
+        <a href="/privacy" class="text-sage hover:text-gold">Privacy policy</a>
+      </div>
+      <p class="text-sage leading-relaxed">This is fitness coaching, not medical advice. Results vary from person to person. If you have a medical condition, please consult your doctor before starting.</p>
+    </div>
+    <p class="text-center text-xs text-sage pb-8">© {new Date().getFullYear()} {NAME}</p>
+  </footer>
+
+  <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+     class="fixed bottom-5 right-5 z-40 h-14 w-14 rounded-full bg-gold text-ink grid place-items-center shadow-lg shadow-black/40 hover:scale-105 transition">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+  </a>
+</body>
+</html>

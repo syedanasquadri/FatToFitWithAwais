@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Anton"; src: url("/fonts/anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+@theme {
+  --color-ink: #0B2219;        /* deep emerald, main background */
+  --color-forest: #12342A;     /* raised emerald */
+  --color-ivory: #F4EFE4;      /* light sections, main text on dark */
+  --color-gold: #C9A75F;       /* accent on dark */
+  --color-gold-deep: #7A5F26;  /* gold text on ivory */
+  --color-sage: #9DB3A6;       /* secondary text on dark */
+  --color-moss: #4E5F56;       /* secondary text on ivory */
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-ink text-ivory font-sans antialiased; }
+.eyebrow { @apply text-[13px] tracking-[0.25em] uppercase text-gold font-medium; }
+.hairline { @apply h-px w-16 bg-gold/60; }
+.btn-gold { @apply inline-flex items-center justify-center gap-3 rounded-full bg-gold text-ink font-semibold px-7 py-4 text-base transition hover:bg-[#d8b873] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-3 rounded-full border border-gold/50 text-ivory font-medium px-7 py-4 transition hover:border-gold hover:text-gold; }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

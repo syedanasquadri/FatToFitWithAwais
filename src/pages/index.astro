@@ -1,0 +1,241 @@
+---
+import Base from '../layouts/Base.astro';
+import { NAME, WHATSAPP_URL } from '../consts';
+
+const steps = [
+  { n: '01', t: 'Onboarding', d: 'Ek short form, 1-on-1 call, aur aap ka personal plan. Day 1 se pehle sab ready.' },
+  { n: '02', t: 'Foundation', d: 'Pehla mahina: har hafte ek nayi aadat, hafte mein 3 workouts. Aasaan shuruaat, pakki aadat.' },
+  { n: '03', t: 'Ramzan support', d: 'Suhoor, iftar aur workout ka special plan, taaki progress ruke nahi.' },
+  { n: '04', t: 'Push', d: 'Aakhri 30 din: stronger workouts, tighter plan, aur Day 100 pe final results.' },
+];
+const included = [
+  ['1-on-1 coaching', 'Seedha mujhse. Aap ka plan, aap ki zaroorat ke hisaab se.'],
+  ['Ghar ke khaane se diet plan', 'Roti, chawal, dal, salan. Veg, non-veg ya egg.'],
+  ['Workout plan', 'Ghar ya gym, aap ke level ke hisaab se.'],
+  ['Weekly personal feedback', 'Har hafte aap ki progress dekh ke personal voice note.'],
+  ['1-on-1 consultations', 'Phone ya video, jaise aap ko aasaan lage.'],
+  ['WhatsApp support', 'Sawal ho to seedha message karo.'],
+  ['Private group', 'Batch ke saath motivation. Behno ka group alag.'],
+  ['Ramzan plan', 'Roze ke saath bhi progress.'],
+];
+const forWho = [
+  'Working log, students aur housewives jinhe 8–15 kg kam karna hai',
+  'Jinhone pehle try kiya, par consistent nahi reh paaye',
+  'Jo ghar ka khaana chhode bina fit hona chahte hain',
+  '18 saal se upar',
+];
+const faqs = [
+  ['Main vegetarian hoon, kya chalega?', 'Bilkul. Veg, non-veg aur egg, teeno ke plans hain, aap ke ghar ke khaane ke hisaab se.'],
+  ['Gym nahi ja sakta, phir bhi join kar sakta hoon?', 'Haan. Ghar ke workouts plan mein shamil hain. Koi machine nahi chahiye.'],
+  ['Thyroid, PCOS ya diabetes hai. Kya join kar sakte hain?', 'Haan, apne doctor ki permission ke saath. Onboarding mein hum aap ki health ke baare mein poochte hain aur plan usi hisaab se banta hai.'],
+  ['Ramzan mein kya hoga?', 'Ramzan ke liye alag plan hai: suhoor, iftar, paani aur workout ka sahi time.'],
+  ['Main Gulf mein rehta hoon. Kya join kar sakta hoon?', 'Haan. Poora program online hai, aap duniya mein kahin bhi ho.'],
+  ['Payment kaise hoga?', 'UPI ya bank transfer. Saari details WhatsApp pe, payment se pehle.'],
+];
+---
+<Base title={`Fat to Fit 100-Day Challenge | ${NAME}`} description="1-on-1 online fat loss coaching by Syed Awais Quadri. Ghar ke khaane ke saath, safe aur sustainable. January 4 se shuru, sirf 20 seats.">
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="mx-auto max-w-6xl px-5 pt-14 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
+      <div>
+        <p class="eyebrow">Batch 1 · January 4 se shuru</p>
+        <h1 class="mt-6 font-display uppercase leading-[0.95] text-[56px] sm:text-7xl md:text-[96px] tracking-wide">Fat to Fit<br /><span class="text-gold">100-Day</span><br />Challenge</h1>
+        <p class="mt-8 text-xl md:text-2xl text-ivory/90 max-w-xl leading-snug">Main ne 3 mahine mein 20 kg kam kiya. <span class="text-gold">Ab aap ki baari.</span></p>
+        <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sage text-sm">
+          <span>Sirf 20 seats</span><span aria-hidden="true">·</span><span>1-on-1 coaching</span><span aria-hidden="true">·</span><span>Ghar ka khaana</span>
+        </div>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-10">WhatsApp karo <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="relative">
+        <div class="absolute -inset-3 border border-gold/30 rounded-[28px]" aria-hidden="true"></div>
+        <img src="/img/fit2.webp" alt={`${NAME} in the gym today`} width="900" height="1200" class="relative w-full aspect-[4/5] object-cover rounded-3xl" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="bg-forest">
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid md:grid-cols-2 gap-14 items-center">
+      <div>
+        <p class="eyebrow">Meri kahani</p>
+        <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">20 kg. <span class="text-gold">3 mahine.</span></h2>
+        <div class="hairline mt-8"></div>
+        <p class="mt-8 text-lg text-ivory/90 leading-relaxed">Business ka tension, bahar ka khaana, zero exercise. Wazan badhta gaya. Phir maine decide kiya: bas.</p>
+        <p class="mt-4 text-lg text-ivory/90 leading-relaxed">Ghar ka khaana, roz walk, aur gym. Koi magic pill nahi, koi bhookha rehna nahi. 3 mahine mein 20 kg kam kiya. Ab wohi tareeqa main aap ko sikhaunga.</p>
+        <div class="mt-10 grid grid-cols-2 gap-4">
+          <figure>
+            <img src="/img/fat2.webp" alt="Pehle" loading="lazy" class="w-full aspect-[4/5] object-cover rounded-2xl grayscale-[40%]" />
+            <figcaption class="mt-3 text-xs tracking-[0.25em] uppercase text-sage">Pehle</figcaption>
+          </figure>
+          <figure>
+            <img src="/img/fit1.webp" alt="Ab" loading="lazy" class="w-full aspect-[4/5] object-cover rounded-2xl" />
+            <figcaption class="mt-3 text-xs tracking-[0.25em] uppercase text-gold">Ab</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="mx-auto w-full max-w-[380px]">
+        <div class="relative rounded-[28px] overflow-hidden border border-gold/30 bg-ink">
+          <video id="reel" src="/video/reel.mp4" poster="/video/reel-poster.jpg" muted loop playsinline preload="metadata" class="w-full aspect-[9/16] object-cover"></video>
+          <button id="sound" type="button" class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-ink/80 backdrop-blur border border-gold/40 text-ivory text-sm font-medium px-5 py-3">Tap for sound</button>
+        </div>
+        <p class="mt-4 text-center text-sm text-sage">Meri transformation, 46 second mein</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR WHO -->
+  <section class="bg-ivory text-ink">
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid md:grid-cols-[0.8fr_1.2fr] gap-12">
+      <div>
+        <p class="text-[13px] tracking-[0.25em] uppercase text-gold-deep font-medium">Kis ke liye</p>
+        <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl leading-none tracking-wide">Ye program<br />aap ke liye hai</h2>
+      </div>
+      <ul class="divide-y divide-ink/15 border-y border-ink/15">
+        {forWho.map((w) => (
+          <li class="flex gap-5 py-6 text-lg md:text-xl">
+            <span class="text-gold-deep font-display text-2xl leading-none mt-1" aria-hidden="true">—</span><span>{w}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <p class="eyebrow">Kaise kaam karta hai</p>
+      <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">100 din, <span class="text-gold">4 hisse</span></h2>
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-gold/20 rounded-3xl overflow-hidden border border-gold/20">
+        {steps.map((s) => (
+          <div class="bg-ink p-8">
+            <p class="font-display text-4xl text-gold">{s.n}</p>
+            <h3 class="mt-6 text-xl font-semibold">{s.t}</h3>
+            <p class="mt-3 text-sage leading-relaxed">{s.d}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-10 text-lg max-w-3xl text-ivory/90"><span class="text-gold font-semibold">Target:</span> 100 din mein 10 kg tak, safe tareeqe se. Results is baat pe depend karte hain ki aap plan kitna follow karte ho.</p>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="bg-forest">
+    <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <p class="eyebrow">Aap ko kya milega</p>
+      <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">Sab kuch, <span class="text-gold">ek jagah</span></h2>
+      <div class="mt-14 grid sm:grid-cols-2 gap-x-12">
+        {included.map(([t, d]) => (
+          <div class="flex gap-5 py-6 border-b border-gold/15">
+            <svg aria-hidden="true" class="mt-1 shrink-0 text-gold" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6" /></svg>
+            <div><h3 class="text-lg font-semibold">{t}</h3><p class="mt-1 text-sage">{d}</p></div>
+          </div>
+        ))}
+      </div>
+      <div class="mt-12 rounded-3xl border border-gold/30 p-8 md:p-10">
+        <p class="eyebrow">Bonus</p>
+        <ul class="mt-5 grid md:grid-cols-2 gap-4 text-lg">
+          <li>Grocery list aur bahar khaane ki guide</li>
+          <li>"Maine 20 kg kam karte waqt kya khaaya" — meri apni guide</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WOMEN -->
+  <section class="bg-ivory text-ink">
+    <div class="mx-auto max-w-4xl px-5 py-20 md:py-28 text-center">
+      <p class="text-[13px] tracking-[0.25em] uppercase text-gold-deep font-medium">Behno ke liye</p>
+      <h2 class="mt-5 font-display uppercase text-5xl md:text-7xl tracking-wide leading-none">Aap ki privacy,<br />aap ki marzi</h2>
+      <div class="mt-12 grid sm:grid-cols-2 gap-4 text-left">
+        {['Koi photo nahi, jab tak aap na chahein', 'Video call nahi, sirf aap ki marzi', 'Alag private group', 'Ghar pe workout, ghar ka khaana'].map((p) => (
+          <div class="flex gap-4 items-start rounded-2xl border border-ink/15 bg-white/50 p-5">
+            <svg aria-hidden="true" class="mt-0.5 shrink-0 text-gold-deep" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6" /></svg>
+            <span class="text-lg">{p}</span>
+          </div>
+        ))}
+      </div>
+      <p class="mt-10 text-xl font-semibold">Aap ki har baat raaz rahegi.</p>
+    </div>
+  </section>
+
+  <!-- PRICE -->
+  <section id="price">
+    <div class="mx-auto max-w-5xl px-5 py-20 md:py-28">
+      <div class="text-center">
+        <p class="eyebrow">Fees</p>
+        <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">Batch 1 · <span class="text-gold">Sirf 20 seats</span></h2>
+      </div>
+      <div class="mt-14 grid md:grid-cols-2 gap-6">
+        <div class="relative rounded-3xl border-2 border-gold bg-forest p-9">
+          <span class="absolute -top-3 left-9 bg-gold text-ink text-xs font-semibold tracking-wider uppercase rounded-full px-3 py-1">Early bird</span>
+          <p class="text-sage">Pehli 10 seats · 25 December tak</p>
+          <p class="mt-4 font-display text-6xl text-gold">₹8,999</p>
+          <p class="mt-2 text-sage">Poore 100 din ke liye</p>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-8 w-full">Seat book karo</a>
+        </div>
+        <div class="rounded-3xl border border-gold/25 p-9">
+          <p class="text-sage">Regular</p>
+          <p class="mt-4 font-display text-6xl">₹12,999</p>
+          <p class="mt-2 text-sage">Poore 100 din ke liye</p>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-ghost mt-8 w-full">WhatsApp karo</a>
+        </div>
+      </div>
+      <div class="mt-10 flex gap-5 items-start rounded-3xl bg-forest p-8">
+        <svg aria-hidden="true" class="shrink-0 text-gold" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
+        <div>
+          <h3 class="text-lg font-semibold">Meri guarantee</h3>
+          <p class="mt-2 text-sage leading-relaxed">Plan follow karo aur saare weekly check-ins bhejo. Agar Day 100 tak real progress nahi hui, to main aap ko 30 din aur free coach karunga.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-forest">
+    <div class="mx-auto max-w-3xl px-5 py-20 md:py-28">
+      <p class="eyebrow">Sawal-jawab</p>
+      <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">Aap ke sawal</h2>
+      <div class="mt-12 border-t border-gold/20">
+        {faqs.map(([q, a]) => (
+          <details class="group border-b border-gold/20">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer text-lg font-medium">
+              {q}
+              <span class="text-gold text-2xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-sage leading-relaxed">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="mx-auto max-w-4xl px-5 py-24 md:py-32 text-center">
+      <div class="hairline mx-auto"></div>
+      <h2 class="mt-10 font-display uppercase text-5xl md:text-7xl tracking-wide leading-none">January 4 se<br /><span class="text-gold">shuru karein?</span></h2>
+      <p class="mt-8 text-lg text-sage">Seats limited hain. WhatsApp karo, main khud jawab dunga.</p>
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-10">WhatsApp pe baat karo <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <script>
+    const v = document.getElementById('reel') as HTMLVideoElement | null;
+    const b = document.getElementById('sound') as HTMLButtonElement | null;
+    if (v && b) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }
+      }, { threshold: 0.5 });
+      io.observe(v);
+      b.addEventListener('click', () => {
+        v.muted = !v.muted;
+        if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
+        b.textContent = v.muted ? 'Tap for sound' : 'Sound on · tap to mute';
+      });
+    }
+  </script>
+</Base>
