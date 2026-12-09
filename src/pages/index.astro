@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import { NAME, WHATSAPP_URL } from '../consts';
 
 const steps = [
-  { n: '01', t: 'Onboarding', d: 'Ek short form, 1-on-1 call, aur aap ka personal plan. Day 1 se pehle sab ready.' },
-  { n: '02', t: 'Foundation', d: 'Pehla mahina: har hafte ek nayi aadat, hafte mein 3 workouts. Aasaan shuruaat, pakki aadat.' },
+  { n: '01', t: 'Pehla mahina', d: 'Sirf ₹999: personal plan, har hafte ek nayi aadat, hafte mein 3 workouts.' },
+  { n: '02', t: 'Review call', d: 'Mahine ke end mein progress dekhenge: wazan, inches, energy. Phir aap decide karo.' },
   { n: '03', t: 'Ramzan support', d: 'Suhoor, iftar aur workout ka special plan, taaki progress ruke nahi.' },
-  { n: '04', t: 'Push', d: 'Aakhri 30 din: stronger workouts, tighter plan, aur Day 100 pe final results.' },
+  { n: '04', t: 'Agle 3 mahine', d: 'Stronger workouts, tighter plan, aur final results.' },
 ];
 const included = [
   ['1-on-1 coaching', 'Seedha mujhse. Aap ka plan, aap ki zaroorat ke hisaab se.'],
@@ -30,20 +30,21 @@ const faqs = [
   ['Thyroid, PCOS ya diabetes hai. Kya join kar sakte hain?', 'Haan, apne doctor ki permission ke saath. Onboarding mein hum aap ki health ke baare mein poochte hain aur plan usi hisaab se banta hai.'],
   ['Ramzan mein kya hoga?', 'Ramzan ke liye alag plan hai: suhoor, iftar, paani aur workout ka sahi time.'],
   ['Main Gulf mein rehta hoon. Kya join kar sakta hoon?', 'Haan. Poora program online hai, aap duniya mein kahin bhi ho.'],
-  ['Payment kaise hoga?', 'UPI ya bank transfer. Saari details WhatsApp pe, payment se pehle.'],
+  ['Kya ₹999 ke baad continue karna zaroori hai?', 'Bilkul nahi. Pehle mahine ke end mein review call hogi. Results pasand aaye to agle 3 mahine ₹8,999 mein continue karo, warna wahin rok do. Koi pressure nahi.'],
+  ['Payment kaise hoga?', 'UPI ya bank transfer. Pehla mahina ₹999, aur continue karo to agle 3 mahine ₹8,999. Koi hidden charge nahi.'],
 ];
 ---
-<Base title={`Fat to Fit 100-Day Challenge | ${NAME}`} description="1-on-1 online fat loss coaching by Syed Awais Quadri. Ghar ke khaane ke saath, safe aur sustainable. January 4 se shuru, sirf 20 seats.">
+<Base title={`Fat to Fit Challenge | ${NAME}`} description="1-on-1 online fat loss coaching by Syed Awais Quadri. Pehla mahina sirf ₹999. Ghar ke khaane ke saath, safe aur sustainable. January 4 se shuru, sirf 20 seats, offer 31 December tak.">
 
   <!-- HERO -->
   <section class="relative overflow-hidden">
     <div class="mx-auto max-w-6xl px-5 pt-14 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
       <div>
-        <p class="eyebrow">Batch 1 · January 4 se shuru</p>
-        <h1 class="mt-6 font-display uppercase leading-[0.95] text-[56px] sm:text-7xl md:text-[96px] tracking-wide">Fat to Fit<br /><span class="text-gold">100-Day</span><br />Challenge</h1>
+        <p class="eyebrow">Launch offer · 31 December tak</p>
+        <h1 class="mt-6 font-display uppercase leading-[0.95] text-[56px] sm:text-7xl md:text-[96px] tracking-wide">Fat to Fit<br /><span class="text-gold">Challenge</span></h1>
         <p class="mt-8 text-xl md:text-2xl text-ivory/90 max-w-xl leading-snug">Main ne 3 mahine mein 20 kg kam kiya. <span class="text-gold">Ab aap ki baari.</span></p>
         <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sage text-sm">
-          <span>Sirf 20 seats</span><span aria-hidden="true">·</span><span>1-on-1 coaching</span><span aria-hidden="true">·</span><span>Ghar ka khaana</span>
+          <span>Pehla mahina sirf ₹999</span><span aria-hidden="true">·</span><span>Sirf 20 seats</span><span aria-hidden="true">·</span><span>January 4 se shuru</span>
         </div>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-10">WhatsApp karo <span aria-hidden="true">→</span></a>
       </div>
@@ -105,7 +106,7 @@ const faqs = [
   <section>
     <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
       <p class="eyebrow">Kaise kaam karta hai</p>
-      <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">100 din, <span class="text-gold">4 hisse</span></h2>
+      <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">4 mahine ka <span class="text-gold">safar</span></h2>
       <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-gold/20 rounded-3xl overflow-hidden border border-gold/20">
         {steps.map((s) => (
           <div class="bg-ink p-8">
@@ -115,7 +116,7 @@ const faqs = [
           </div>
         ))}
       </div>
-      <p class="mt-10 text-lg max-w-3xl text-ivory/90"><span class="text-gold font-semibold">Target:</span> 100 din mein 10 kg tak, safe tareeqe se. Results is baat pe depend karte hain ki aap plan kitna follow karte ho.</p>
+      <p class="mt-10 text-lg max-w-3xl text-ivory/90"><span class="text-gold font-semibold">Pehle mahine mein farq khud dekho.</span> Safe aur sustainable tareeqe se. Results is baat pe depend karte hain ki aap plan kitna follow karte ho.</p>
     </div>
   </section>
 
@@ -163,29 +164,38 @@ const faqs = [
   <section id="price">
     <div class="mx-auto max-w-5xl px-5 py-20 md:py-28">
       <div class="text-center">
-        <p class="eyebrow">Fees</p>
-        <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">Batch 1 · <span class="text-gold">Sirf 20 seats</span></h2>
+        <p class="eyebrow">Launch offer · 31 December tak ya 20 seats bharne tak</p>
+        <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">Pehle try karo, <span class="text-gold">phir decide karo</span></h2>
       </div>
       <div class="mt-14 grid md:grid-cols-2 gap-6">
         <div class="relative rounded-3xl border-2 border-gold bg-forest p-9">
-          <span class="absolute -top-3 left-9 bg-gold text-ink text-xs font-semibold tracking-wider uppercase rounded-full px-3 py-1">Early bird</span>
-          <p class="text-sage">Pehli 10 seats · 25 December tak</p>
-          <p class="mt-4 font-display text-6xl text-gold">₹8,999</p>
-          <p class="mt-2 text-sage">Poore 100 din ke liye</p>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-8 w-full">Seat book karo</a>
+          <span class="absolute -top-3 left-9 bg-gold text-ink text-xs font-semibold tracking-wider uppercase rounded-full px-3 py-1">Pehla mahina</span>
+          <p class="text-sage">January 4 se shuru</p>
+          <p class="mt-4 font-display text-6xl text-gold">₹999</p>
+          <ul class="mt-6 space-y-2 text-ivory/90">
+            <li>Personal diet aur workout plan</li>
+            <li>Har hafte personal feedback</li>
+            <li>1-on-1 consultation aur WhatsApp support</li>
+          </ul>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-8 w-full">₹999 mein shuru karo</a>
         </div>
-        <div class="rounded-3xl border border-gold/25 p-9">
-          <p class="text-sage">Regular</p>
-          <p class="mt-4 font-display text-6xl">₹12,999</p>
-          <p class="mt-2 text-sage">Poore 100 din ke liye</p>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-ghost mt-8 w-full">WhatsApp karo</a>
+        <div class="relative rounded-3xl border border-gold/25 p-9">
+          <span class="absolute -top-3 left-9 bg-ink border border-gold/40 text-gold text-xs font-semibold tracking-wider uppercase rounded-full px-3 py-1">Agle 3 mahine</span>
+          <p class="text-sage">Sirf agar aap continue karna chahein</p>
+          <p class="mt-4 font-display text-6xl">₹8,999</p>
+          <ul class="mt-6 space-y-2 text-ivory/90">
+            <li>Sab kuch jaari: plan, feedback, consultations</li>
+            <li>Ramzan ka special plan</li>
+            <li>Final review aur aage ka plan</li>
+          </ul>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-ghost mt-8 w-full">WhatsApp pe poocho</a>
         </div>
       </div>
       <div class="mt-10 flex gap-5 items-start rounded-3xl bg-forest p-8">
         <svg aria-hidden="true" class="shrink-0 text-gold" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
         <div>
-          <h3 class="text-lg font-semibold">Meri guarantee</h3>
-          <p class="mt-2 text-sage leading-relaxed">Plan follow karo aur saare weekly check-ins bhejo. Agar Day 100 tak real progress nahi hui, to main aap ko 30 din aur free coach karunga.</p>
+          <h3 class="text-lg font-semibold">Koi pressure nahi, koi hidden charge nahi</h3>
+          <p class="mt-2 text-sage leading-relaxed">Pehle mahine ke end mein review call hogi. Results pasand aaye to continue karo, warna wahin rok do. Poori fees pehle se bata di hai.</p>
         </div>
       </div>
     </div>
@@ -214,8 +224,8 @@ const faqs = [
   <section>
     <div class="mx-auto max-w-4xl px-5 py-24 md:py-32 text-center">
       <div class="hairline mx-auto"></div>
-      <h2 class="mt-10 font-display uppercase text-5xl md:text-7xl tracking-wide leading-none">January 4 se<br /><span class="text-gold">shuru karein?</span></h2>
-      <p class="mt-8 text-lg text-sage">Seats limited hain. WhatsApp karo, main khud jawab dunga.</p>
+      <h2 class="mt-10 font-display uppercase text-5xl md:text-7xl tracking-wide leading-none">₹999 mein<br /><span class="text-gold">shuru karein?</span></h2>
+      <p class="mt-8 text-lg text-sage">Offer sirf 31 December tak, aur sirf 20 seats. WhatsApp karo, main khud jawab dunga.</p>
       <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-10">WhatsApp pe baat karo <span aria-hidden="true">→</span></a>
     </div>
   </section>
