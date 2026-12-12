@@ -85,6 +85,17 @@ const faqs = [
     </div>
   </section>
 
+  <!-- HEALTH CHECK -->
+  <section>
+    <div class="mx-auto max-w-3xl px-5 py-20 md:py-24 text-center flex flex-col items-center">
+      <div class="h-[72px] w-[72px] rounded-[22px] bg-forest grid place-items-center text-gold"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="hc-home-draw" d="M2 12h4l2.5-6 4 12 3-8 1.5 2H22"/></svg></div>
+      <p class="eyebrow mt-8">Free health check · 1 minute</p>
+      <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">Pehle jaaniye <span class="text-gold">aap kahan khade hain</span></h2>
+      <p class="mt-6 text-lg text-sage leading-relaxed max-w-xl">Sirf 1 minute mein jaaniye aap ka healthy wazan, aur aap ki aadatein aap ke wazan par kya asar daal rahi hain.</p>
+      <a href="/health-check" class="btn-gold mt-10 hc-home-glow">Health check karein <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
   <!-- FOR WHO -->
   <section class="bg-ivory text-ink">
     <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid md:grid-cols-[0.8fr_1.2fr] gap-12">
@@ -220,6 +231,17 @@ const faqs = [
     </div>
   </section>
 
+  <!-- HEALTH CHECK REMINDER -->
+  <section class="bg-ivory text-ink">
+    <div class="mx-auto max-w-3xl px-5 py-14 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <p class="font-display uppercase text-3xl md:text-4xl tracking-wide leading-tight">Abhi bhi soch rahe hain?</p>
+        <p class="mt-2 text-moss">Ek baar apna 1 minute ka health check kar lijiye.</p>
+      </div>
+      <a href="/health-check" class="inline-flex items-center justify-center gap-3 rounded-full bg-ink text-gold font-semibold px-7 py-4 shrink-0 transition hover:bg-forest">Health check karein <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
   <!-- FINAL CTA -->
   <section>
     <div class="mx-auto max-w-4xl px-5 py-24 md:py-32 text-center">
@@ -248,4 +270,12 @@ const faqs = [
       });
     }
   </script>
+
+  <style is:global>
+    @keyframes hc-home-draw { 0% { stroke-dashoffset: 70; } 60%, 100% { stroke-dashoffset: 0; } }
+    @keyframes hc-home-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,167,95,.5); } 50% { box-shadow: 0 0 0 12px rgba(201,167,95,0); } }
+    .hc-home-draw { stroke-dasharray: 70; animation: hc-home-draw 2.4s ease-in-out infinite; }
+    .hc-home-glow { animation: hc-home-glow 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .hc-home-draw, .hc-home-glow { animation: none; } }
+  </style>
 </Base>
