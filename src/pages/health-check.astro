@@ -1,0 +1,331 @@
+---
+import Base from '../layouts/Base.astro';
+import { NAME, WHATSAPP_NUMBER } from '../consts';
+
+// Animated line icons (gold stroke). Animation classes live in the global style block below.
+const icons: Record<string, string> = {
+  pulse: '<path class="hc-draw" d="M2 12h4l2.5-6 4 12 3-8 1.5 2H22"/>',
+  hand: '<g class="hc-wave"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M10 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 15a1.5 1.5 0 0 1 2.4-1.8L7 14.5"/></g>',
+  bag: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path class="hc-bob" d="M3 13h18"/>',
+  ruler: '<path d="M7 3h4v18H7z"/><path d="M7 7h2M7 11h2M7 15h2"/><path class="hc-bob" d="M17 4v16M14.5 6.5 17 4l2.5 2.5M14.5 17.5 17 20l2.5-2.5"/>',
+  scale: '<rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 11a4 4 0 0 1 8 0"/><path class="hc-swing" d="M12 11V7.5"/>',
+  drop: '<g class="hc-bob"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></g>',
+  chai: '<path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path class="hc-steam" d="M8 3c-1 1.2 1 2 0 3.5"/><path class="hc-steam hc-d2" d="M12 3c-1 1.2 1 2 0 3.5"/>',
+  moon: '<path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><circle class="hc-twinkle" cx="17" cy="4" r=".7" fill="currentColor"/><circle class="hc-twinkle hc-d2" cx="21" cy="8" r=".7" fill="currentColor"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path class="hc-spin" d="M12 12V7"/><path d="M12 12h3"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle class="hc-ring" cx="12" cy="12" r="5"/>',
+};
+const svg = (name: string, size = 30) =>
+  `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
+
+type Q = { id: string; icon: string; q: string; hint: string; options?: [string, string][] };
+const questions: Q[] = [
+  { id: 'naam', icon: 'hand', q: 'Aap ka naam?', hint: 'Taaki report aap ke naam se bane.' },
+  { id: 'kaam', icon: 'bag', q: 'Aap ka kaam kya hai?', hint: 'Jo sab se zyada mel khaata ho.',
+    options: [['desk', 'Office / desk job'], ['ghar', 'Ghar ka kaam'], ['business', 'Business / dukaan'], ['field', 'Field work'], ['student', 'Student']] },
+  { id: 'height', icon: 'ruler', q: 'Aap ki height?', hint: 'Feet aur inch mein chuniye.' },
+  { id: 'wazan', icon: 'scale', q: 'Aap ka wazan?', hint: 'Kilo mein. Pata na ho to andaza lagaiye.' },
+  { id: 'paani', icon: 'drop', q: 'Din mein kitna paani peete hain?', hint: 'Ek glass = lagbhag 250 ml.',
+    options: [['0.5', '1–3 glass'], ['1.25', '4–6 glass'], ['2.1', '7–10 glass'], ['2.75', '10+ glass']] },
+  { id: 'chai', icon: 'chai', q: 'Din mein kitni chai peete hain?', hint: 'Shakkar wali chai.',
+    options: [['0', 'Bilkul nahi'], ['1.5', '1–2 cup'], ['3.5', '3–4 cup'], ['5', '5+ cup']] },
+  { id: 'neend', icon: 'moon', q: 'Raat ko kitne ghante sote hain?', hint: 'Aam taur par.',
+    options: [['4.5', '5 ghante se kam'], ['5.5', '5–6 ghante'], ['7.5', '7–8 ghante'], ['8.5', '8+ ghante']] },
+];
+const total = questions.length;
+const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', 'chai', 'moon', 'target'].map((k) => [k, svg(k, 26)])));
+---
+<Base title={`Free Health Check | ${NAME}`} description="1 minute ka free health check: jaaniye aap ka healthy wazan, paani ki zaroorat, aur aap ki aadatein aap ke wazan par kya asar daal rahi hain.">
+  <div id="hc" class="mx-auto max-w-md px-6 min-h-[calc(100svh-4rem)] flex flex-col" data-wa={WHATSAPP_NUMBER} data-icons={iconsJson}>
+
+    <!-- START -->
+    <section data-step="0" class="hc-step flex-1 flex flex-col py-10">
+      <div class="my-auto flex flex-col items-center text-center gap-5 hc-up">
+        <div class="h-[72px] w-[72px] rounded-[22px] bg-forest grid place-items-center text-gold" set:html={svg('pulse', 44)} />
+        <p class="border border-gold/70 text-gold rounded-full px-4 py-1.5 text-[13px] font-semibold tracking-wider">SIRF 1 MINUTE · {total} SAWAL</p>
+        <h1 class="font-display uppercase text-5xl leading-[1.02]">Aap ki sehat ka <span class="text-gold">health check</span></h1>
+        <p class="text-[17px] leading-relaxed text-sage">{total} aasan sawalon ke jawab dijiye, aur jaaniye aap ka healthy wazan, paani ki zaroorat, aur aap ki aadatein aap ke wazan par kya asar daal rahi hain.</p>
+      </div>
+      <div class="flex flex-col gap-3 hc-up hc-d3">
+        <button type="button" data-next class="hc-cta hc-press w-full rounded-2xl bg-gold text-ink font-bold text-lg py-[18px]">Shuru karein →</button>
+        <p class="text-center text-[13px] text-sage">Aap ki jaankari kahin save nahi hoti.</p>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    {questions.map((q, i) => (
+      <section data-step={i + 1} data-id={q.id} class="hc-step hidden flex-1 flex-col py-8">
+        <div class="flex justify-between items-center">
+          <button type="button" data-back class="text-gold font-semibold text-[15px] py-2">← Peeche</button>
+          <p class="text-sm font-semibold text-sage">{i + 1} / {total}</p>
+        </div>
+        <div class="mt-3 h-1.5 rounded-full bg-forest overflow-hidden">
+          <div class="hc-bar h-1.5 rounded-full bg-gold" style={`width:${Math.round(((i + 1) / total) * 100)}%`}></div>
+        </div>
+        <div class="mt-10 flex flex-col gap-2.5 hc-up">
+          <div class="h-[60px] w-[60px] rounded-[18px] bg-forest grid place-items-center text-gold" set:html={svg(q.icon, 34)} />
+          <h2 class="mt-1.5 font-display uppercase text-[40px] leading-[1.05]">{q.q}</h2>
+          <p class="text-base text-sage">{q.hint}</p>
+        </div>
+
+        {q.options && (
+          <div class="mt-8 flex flex-col gap-3" role="group" aria-label={q.q}>
+            {q.options.map(([v, label], j) => (
+              <button type="button" data-opt={v} class="hc-opt hc-up text-left rounded-2xl bg-forest border-[1.5px] border-[#2c5546] px-[18px] py-4 text-[17px] font-semibold" style={`animation-delay:${0.19 + 0.07 * j}s`}>{label}</button>
+            ))}
+          </div>
+        )}
+
+        {q.id === 'naam' && (
+          <div class="mt-9 flex flex-col gap-2 hc-up hc-d2">
+            <label for="hc-naam" class="text-sm font-semibold text-sage">Naam</label>
+            <input id="hc-naam" type="text" autocomplete="given-name" maxlength="40" placeholder="Jaise: Rehana" class="hc-field w-full rounded-2xl bg-forest border-2 border-gold px-[18px] py-4 text-xl text-ivory placeholder:text-sage/60" />
+            <p data-err class="hidden text-sm text-[#e8b4a0]">Apna naam likhiye.</p>
+          </div>
+        )}
+
+        {q.id === 'height' && (
+          <div class="mt-9 hc-up hc-d2">
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="flex flex-col gap-2">
+                <label for="hc-ft" class="text-sm font-semibold text-sage">Feet</label>
+                <select id="hc-ft" class="hc-field rounded-2xl bg-forest border-2 border-gold px-[18px] py-4 text-xl text-ivory">
+                  {[4, 5, 6].map((f) => <option value={f} selected={f === 5}>{f} ft</option>)}
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="hc-in" class="text-sm font-semibold text-sage">Inch</label>
+                <select id="hc-in" class="hc-field rounded-2xl bg-forest border-2 border-gold px-[18px] py-4 text-xl text-ivory">
+                  {Array.from({ length: 12 }, (_, n) => <option value={n} selected={n === 4}>{n} in</option>)}
+                </select>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-sage">Andaza bhi chalega.</p>
+          </div>
+        )}
+
+        {q.id === 'wazan' && (
+          <div class="mt-9 hc-up hc-d2">
+            <div class="flex items-center gap-3.5">
+              <button type="button" data-kg="-1" aria-label="Wazan kam karein" class="hc-opt h-14 w-14 shrink-0 rounded-2xl bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">−</button>
+              <div class="flex-1 text-center rounded-2xl bg-forest border-2 border-gold py-3">
+                <label for="hc-kg" class="block text-[13px] font-semibold text-sage">Wazan (kg)</label>
+                <input id="hc-kg" type="number" inputmode="numeric" min="30" max="200" value="70" class="w-full bg-transparent text-center font-display text-4xl text-ivory outline-none" />
+              </div>
+              <button type="button" data-kg="1" aria-label="Wazan zyada karein" class="hc-opt h-14 w-14 shrink-0 rounded-2xl bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">+</button>
+            </div>
+            <p class="mt-4 text-center text-sm text-sage">Andaza bhi chalega.</p>
+          </div>
+        )}
+
+        {!q.options && (
+          <button type="button" data-next class="hc-press mt-auto w-full rounded-2xl bg-gold text-ink font-bold text-lg py-[18px]">Aage →</button>
+        )}
+      </section>
+    ))}
+
+    <!-- RESULT (filled by script) -->
+    <section data-step={total + 1} class="hc-step hidden flex-1 py-10">
+      <div id="hc-result" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <style is:global>
+    @keyframes hc-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes hc-pop { 0% { opacity: 0; transform: scale(.85); } 70% { transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+    @keyframes hc-grow { from { transform: scaleX(.55); } to { transform: scaleX(1); } }
+    @keyframes hc-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,167,95,.55); } 50% { box-shadow: 0 0 0 12px rgba(201,167,95,0); } }
+    @keyframes hc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes hc-steam { 0% { opacity: 0; transform: translateY(2px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-4px); } }
+    @keyframes hc-spin { to { transform: rotate(360deg); } }
+    @keyframes hc-twinkle { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+    @keyframes hc-ring { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+    @keyframes hc-swing { 0%, 100% { transform: rotate(-30deg); } 50% { transform: rotate(30deg); } }
+    @keyframes hc-draw { 0% { stroke-dashoffset: 70; } 60%, 100% { stroke-dashoffset: 0; } }
+    @keyframes hc-wave { 0%, 60%, 100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 35% { transform: rotate(-10deg); } }
+    @keyframes hc-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .hc-up { animation: hc-up .5s ease both; }
+    .hc-d2 { animation-delay: .15s; } .hc-d3 { animation-delay: .25s; }
+    .hc-pop { animation: hc-pop .6s .2s ease both; }
+    .hc-bar { transform-origin: left; animation: hc-grow .7s ease both; }
+    .hc-cta { animation: hc-glow 2.4s ease-in-out infinite; }
+    .hc-press, .hc-opt { transition: transform .15s, border-color .2s, background-color .2s, color .2s, filter .2s; }
+    .hc-press:hover { filter: brightness(1.06); }
+    .hc-press:active, .hc-opt:active { transform: scale(.97); }
+    .hc-opt:hover { border-color: #C9A75F; }
+    .hc-opt[aria-pressed="true"] { background: #C9A75F; color: #0B2219; border-color: #C9A75F; }
+    .hc-field:focus, #hc-kg:focus { outline: none; box-shadow: 0 0 0 4px rgba(201,167,95,.28); }
+    .hc-shake { animation: hc-shake .3s; }
+    #hc svg * { transform-box: fill-box; transform-origin: center; }
+    #hc .hc-bob { animation: hc-bob 2.4s ease-in-out infinite; }
+    #hc .hc-steam { animation: hc-steam 2s ease-in-out infinite; }
+    #hc .hc-steam.hc-d2, #hc .hc-twinkle.hc-d2 { animation-delay: .8s; }
+    #hc .hc-twinkle { animation: hc-twinkle 1.8s ease-in-out infinite; }
+    #hc .hc-ring { animation: hc-ring 2s ease-out infinite; }
+    #hc .hc-spin { animation: hc-spin 6s linear infinite; transform-box: view-box; transform-origin: 12px 12px; }
+    #hc .hc-swing { animation: hc-swing 2.6s ease-in-out infinite; transform-box: view-box; transform-origin: 12px 11px; }
+    #hc .hc-draw { stroke-dasharray: 70; animation: hc-draw 2.4s ease-in-out infinite; }
+    #hc .hc-wave { animation: hc-wave 2.2s ease-in-out infinite; transform-box: view-box; transform-origin: 14px 20px; }
+    #hc input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    #wa-float { display: none; }
+    @media (prefers-reduced-motion: reduce) { #hc *, #hc *::before { animation: none !important; transition: none !important; } }
+  </style>
+
+  <script>
+    const root = document.getElementById('hc')!;
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('.hc-step'));
+    const ICONS: Record<string, string> = JSON.parse(root.dataset.icons || '{}');
+    const answers: Record<string, string> = {};
+    let current = 0;
+
+    function show(n: number) {
+      steps[current].classList.add('hidden'); steps[current].classList.remove('flex');
+      current = n;
+      const s = steps[current];
+      s.classList.remove('hidden');
+      if (current !== steps.length - 1) s.classList.add('flex');
+      // replay entry animations
+      s.querySelectorAll<HTMLElement>('.hc-up, .hc-bar').forEach((el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+      window.scrollTo({ top: 0 });
+      const first = s.querySelector<HTMLElement>('input, select');
+      if (first && window.matchMedia('(min-width: 768px)').matches) first.focus();
+    }
+
+    function shake(el: Element) { el.classList.remove('hc-shake'); void (el as HTMLElement).offsetWidth; el.classList.add('hc-shake'); }
+
+    function next() {
+      const s = steps[current];
+      const id = s.dataset.id;
+      if (id === 'naam') {
+        const input = document.getElementById('hc-naam') as HTMLInputElement;
+        const v = input.value.trim();
+        const err = s.querySelector('[data-err]')!;
+        if (!v) { err.classList.remove('hidden'); shake(input); return; }
+        err.classList.add('hidden'); answers.naam = v;
+      }
+      if (id === 'height') {
+        answers.ft = (document.getElementById('hc-ft') as HTMLSelectElement).value;
+        answers.inch = (document.getElementById('hc-in') as HTMLSelectElement).value;
+      }
+      if (id === 'wazan') {
+        const kg = document.getElementById('hc-kg') as HTMLInputElement;
+        const v = Math.round(Number(kg.value));
+        if (!v || v < 30 || v > 200) { shake(kg.parentElement!); return; }
+        answers.wazan = String(v);
+      }
+      if (current + 1 === steps.length - 1) renderResult();
+      show(current + 1);
+    }
+
+    root.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', next));
+    root.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => show(Math.max(0, current - 1))));
+    (document.getElementById('hc-naam') as HTMLInputElement).addEventListener('keydown', (e) => { if (e.key === 'Enter') next(); });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const s = btn.closest<HTMLElement>('.hc-step')!;
+        s.querySelectorAll('[data-opt]').forEach((o) => o.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        answers[s.dataset.id!] = btn.dataset.opt!;
+        setTimeout(next, 320);
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-kg]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kg = document.getElementById('hc-kg') as HTMLInputElement;
+        const v = Math.min(200, Math.max(30, (Number(kg.value) || 70) + Number(btn.dataset.kg)));
+        kg.value = String(v);
+      });
+    });
+
+    const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+    function card(icon: string, label: string, text: string, delay: number, outline = false) {
+      return `<div class="hc-up rounded-[18px] p-4 flex gap-3.5 items-start ${outline ? 'border-2 border-gold' : 'bg-forest'}" style="animation-delay:${delay}s">
+        <div class="h-12 w-12 shrink-0 rounded-[14px] bg-ink grid place-items-center text-gold">${ICONS[icon]}</div>
+        <div class="min-w-0"><p class="text-[13px] font-bold tracking-[0.15em] text-gold">${label}</p><p class="mt-1 text-[15.5px] leading-relaxed">${text}</p></div>
+      </div>`;
+    }
+
+    function renderResult() {
+      const name = answers.naam || 'Dost';
+      const ft = Number(answers.ft), inch = Number(answers.inch);
+      const kg = Number(answers.wazan);
+      const m = ((ft * 12 + inch) * 2.54) / 100;
+      // Asian BMI cut-offs: healthy 18.5–22.9
+      const lo = Math.round(18.5 * m * m), hi = Math.round(22.9 * m * m);
+      const extra = kg - hi;
+      const heightTxt = `${ft} ft ${inch} in`;
+
+      let weightLine: string;
+      if (extra > 0) weightLine = `Aap ki height (${heightTxt}) ke hisaab se. Aap abhi <b>${kg} kg</b> par hain, yaani <b>~${extra} kg zyada</b>.`;
+      else if (kg < lo) weightLine = `Aap ki height (${heightTxt}) ke hisaab se. Aap abhi <b>${kg} kg</b> par hain, jo healthy range se kam hai. Sahi khaane aur strength training se fayda hoga.`;
+      else weightLine = `Aap ki height (${heightTxt}) ke hisaab se. Mashallah, aap abhi <b>${kg} kg</b> par hain, yaani healthy range mein.`;
+
+      const need = Math.round(kg * 0.035 * 10) / 10;
+      const drink = Number(answers.paani);
+      const water = drink >= need
+        ? `Aap ki body ko roz <b>~${need} litre</b> paani chahiye, aur aap kaafi paani peete hain. Badhiya!`
+        : `Aap ki body ko roz <b>~${need} litre</b> paani chahiye. Aap sirf <b>~${drink} litre</b> peete hain.`;
+
+      const sitting = 'Sirf zyada baithne se saal bhar mein <b>5–7 kg tak</b> extra wazan jud sakta hai.';
+      const work: Record<string, string> = {
+        desk: `Aap din mein 8+ ghante baithte hain. ${sitting}`,
+        student: `Padhai mein ghanton baithna hota hai. ${sitting}`,
+        business: `Dukaan ya business mein aksar ghanton baithna hota hai. ${sitting}`,
+        ghar: 'Ghar ka kaam din bhar thakaata hai, lekin body ise jaldi aadat bana leti hai. Isi liye thakaan ke baawajood wazan kam nahi hota.',
+        field: 'Aap din bhar chalte-phirte hain, ye achhi baat hai. Aap ke liye asli farq khaane se aayega.',
+      };
+
+      const cups = Number(answers.chai);
+      let chai: string;
+      if (cups === 0) chai = 'Aap shakkar wali chai nahi peete. Ye aap ke wazan ke liye bahut achhi aadat hai!';
+      else {
+        const sugarKg = Math.round((cups * 2 * 4 * 365) / 1000);
+        const fatKg = Math.round((cups * 2 * 4 * 365 * 4) / 7700);
+        chai = `Aap ki chai se saal bhar mein <b>~${sugarKg} kilo shakkar</b> body mein jaati hai. Akele ye shakkar <b>~${fatKg} kg wazan</b> badha sakti hai.`;
+      }
+
+      const sleep = Number(answers.neend) < 7
+        ? 'Kam neend se bhook badhti hai. Kam sone wale aksar zyada khaate hain, aur saal bhar mein ye <b>5 kg tak</b> ho sakta hai.'
+        : 'Aap ki neend achhi hai. Poori neend fat loss mein bahut madad karti hai.';
+
+      let target: string;
+      if (extra >= 8) target = 'Safe tareeqe se <b>120 din mein 8–10 kg</b> kam ho sakta hai.';
+      else if (extra >= 3) target = `Safe tareeqe se <b>120 din mein ~${extra} kg</b> kam karke aap healthy range mein aa sakte hain.`;
+      else target = 'Aap healthy range ke kareeb hain. Ab focus <b>fitness, strength aur energy</b> par.';
+
+      const wa = root.dataset.wa;
+      const msg = `Assalamu alaikum Awais bhai, maine Fat to Fit health check kiya.\nNaam: ${name}\nHeight: ${heightTxt}\nWazan: ${kg} kg\nHealthy wazan: ${lo}–${hi} kg\nMujhe apna personal plan chahiye.`;
+      const waUrl = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+
+      document.getElementById('hc-result')!.innerHTML = `
+        <p class="font-display tracking-[0.25em] text-sm text-gold hc-up">FAT TO FIT · HEALTH REPORT</p>
+        <h2 class="mt-3 font-display uppercase text-4xl leading-[1.08] hc-up">${esc(name)}, ye raha <span class="text-gold">aap ka report</span></h2>
+        <div class="mt-5 flex flex-col gap-4">
+          <div class="hc-pop rounded-[20px] bg-ivory text-ink p-5">
+            <div class="flex justify-between items-center gap-3">
+              <p class="text-[13px] font-bold tracking-[0.15em] text-gold-deep">AAP KA HEALTHY WAZAN</p>
+              <div class="h-11 w-11 shrink-0 rounded-[13px] bg-ink grid place-items-center text-gold">${ICONS.scale}</div>
+            </div>
+            <p class="font-display text-[44px] leading-tight">${lo}–${hi} KG</p>
+            <p class="text-[15px] leading-relaxed">${weightLine}</p>
+          </div>
+          ${card('drop', 'PAANI', water, 0.6)}
+          ${card('clock', 'AAP KA KAAM', work[answers.kaam] || work.desk, 0.75)}
+          ${card('chai', 'CHAI', chai, 0.9)}
+          ${card('moon', 'NEEND', sleep, 1.05)}
+          ${card('target', 'AAP KA TARGET', target, 1.2, true)}
+          <p class="hc-up mt-2 text-center text-[17px] font-semibold leading-snug" style="animation-delay:1.4s">Ye sab theek kaise karna hai? Aap ke routine ke hisaab se plan, Awais ke saath.</p>
+          <a href="${waUrl}" target="_blank" rel="noopener" class="hc-cta hc-press hc-up block text-center rounded-2xl bg-gold text-ink font-bold text-lg py-[18px]" style="animation-delay:1.5s">WhatsApp par result bhejein →</a>
+          <p class="text-center text-xs leading-relaxed text-sage">Ye andaza hai; asli plan aap ki body ke hisaab se banega. Ye medical advice nahi hai.</p>
+          <button type="button" id="hc-again" class="text-center text-gold font-semibold text-sm py-2">Dobara karein</button>
+        </div>`;
+      document.getElementById('hc-again')!.addEventListener('click', () => {
+        root.querySelectorAll('[aria-pressed]').forEach((o) => o.setAttribute('aria-pressed', 'false'));
+        show(0);
+      });
+    }
+  </script>
+</Base>
