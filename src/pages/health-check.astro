@@ -106,15 +106,19 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
 
         {q.id === 'wazan' && (
           <div class="mt-9 hc-up hc-d2">
-            <div class="flex items-center gap-3.5">
-              <button type="button" data-kg="-1" aria-label="Wazan kam karein" class="hc-opt h-14 w-14 shrink-0 rounded-2xl bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">−</button>
-              <div class="flex-1 text-center rounded-2xl bg-forest border-2 border-gold py-3">
-                <label for="hc-kg" class="block text-[13px] font-semibold text-sage">Wazan (kg)</label>
-                <input id="hc-kg" type="number" inputmode="numeric" min="30" max="200" value="70" class="w-full bg-transparent text-center font-display text-4xl text-ivory outline-none" />
+            <div class="flex items-center justify-center gap-4">
+              <button type="button" data-kg="-1" aria-label="1 kg kam" class="hc-opt h-12 w-12 shrink-0 rounded-full bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">−</button>
+              <div class="flex items-baseline justify-center gap-2 w-40">
+                <label for="hc-kg" class="sr-only">Wazan (kg)</label>
+                <input id="hc-kg" type="number" inputmode="numeric" min="35" max="160" value="70" class="w-24 bg-transparent text-right font-display text-6xl text-ivory outline-none rounded-lg" />
+                <span class="font-display text-2xl text-gold">KG</span>
               </div>
-              <button type="button" data-kg="1" aria-label="Wazan zyada karein" class="hc-opt h-14 w-14 shrink-0 rounded-2xl bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">+</button>
+              <button type="button" data-kg="1" aria-label="1 kg zyada" class="hc-opt h-12 w-12 shrink-0 rounded-full bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">+</button>
             </div>
-            <p class="mt-4 text-center text-sm text-sage">Andaza bhi chalega.</p>
+            <label for="hc-kg-range" class="sr-only">Wazan slider</label>
+            <input id="hc-kg-range" type="range" min="35" max="160" step="1" value="70" class="mt-8 w-full" />
+            <div class="mt-2 flex justify-between text-xs font-semibold text-sage"><span>35 kg</span><span>160 kg</span></div>
+            <p class="mt-5 text-center text-sm text-sage">Slider khiskaiye, ya number par tap karke likhiye. Andaza bhi chalega.</p>
           </div>
         )}
 
@@ -168,6 +172,12 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
     #hc .hc-wave { animation: hc-wave 2.2s ease-in-out infinite; transform-box: view-box; transform-origin: 14px 20px; }
     #hc input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
     #wa-float { display: none; }
+    #hc-kg-range { -webkit-appearance: none; appearance: none; height: 10px; border-radius: 999px; outline: none; cursor: pointer;
+      background: linear-gradient(to right, #C9A75F var(--p, 28%), #12342A var(--p, 28%)); }
+    #hc-kg-range::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #C9A75F; border: 5px solid #0B2219; box-shadow: 0 0 0 2px #C9A75F, 0 4px 14px rgba(0,0,0,.4); transition: transform .15s; }
+    #hc-kg-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+    #hc-kg-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #C9A75F; border: 5px solid #0B2219; box-shadow: 0 0 0 2px #C9A75F; }
+    #hc-kg-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px #C9A75F, 0 0 0 8px rgba(201,167,95,.3); }
     @media (prefers-reduced-motion: reduce) { #hc *, #hc *::before { animation: none !important; transition: none !important; } }
   </style>
 
@@ -210,7 +220,7 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
       if (id === 'wazan') {
         const kg = document.getElementById('hc-kg') as HTMLInputElement;
         const v = Math.round(Number(kg.value));
-        if (!v || v < 30 || v > 200) { shake(kg.parentElement!); return; }
+        if (!v || v < 35 || v > 160) { shake(kg.parentElement!); return; }
         answers.wazan = String(v);
       }
       if (current + 1 === steps.length - 1) renderResult();
@@ -231,20 +241,33 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
       });
     });
 
+    const kgInput = document.getElementById('hc-kg') as HTMLInputElement;
+    const kgRange = document.getElementById('hc-kg-range') as HTMLInputElement;
+    function setKg(v: number, from?: 'input' | 'range') {
+      const c = Math.min(160, Math.max(35, Math.round(v)));
+      if (from !== 'input') kgInput.value = String(c);
+      if (from !== 'range') kgRange.value = String(c);
+      kgRange.style.setProperty('--p', `${((c - 35) / (160 - 35)) * 100}%`);
+    }
+    kgRange.addEventListener('input', () => setKg(Number(kgRange.value), 'range'));
+    kgInput.addEventListener('input', () => { const v = Number(kgInput.value); if (v >= 35 && v <= 160) setKg(v, 'input'); });
+    kgInput.addEventListener('blur', () => setKg(Number(kgInput.value) || 70));
+    kgInput.addEventListener('focus', () => kgInput.select());
     root.querySelectorAll<HTMLButtonElement>('[data-kg]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const kg = document.getElementById('hc-kg') as HTMLInputElement;
-        const v = Math.min(200, Math.max(30, (Number(kg.value) || 70) + Number(btn.dataset.kg)));
-        kg.value = String(v);
-      });
+      btn.addEventListener('click', () => setKg((Number(kgInput.value) || 70) + Number(btn.dataset.kg)));
     });
+    setKg(70);
 
     const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
-    function card(icon: string, label: string, text: string, delay: number, outline = false) {
-      return `<div class="hc-up rounded-[18px] p-4 flex gap-3.5 items-start ${outline ? 'border-2 border-gold' : 'bg-forest'}" style="animation-delay:${delay}s">
-        <div class="h-12 w-12 shrink-0 rounded-[14px] bg-ink grid place-items-center text-gold">${ICONS[icon]}</div>
-        <div class="min-w-0"><p class="text-[13px] font-bold tracking-[0.15em] text-gold">${label}</p><p class="mt-1 text-[15.5px] leading-relaxed">${text}</p></div>
+    function row(icon: string, label: string, big: string, sub: string, good: boolean, tag: string, delay: number) {
+      return `<div class="hc-up flex gap-3.5 items-start py-4 first:pt-1 last:pb-1" style="animation-delay:${delay}s">
+        <div class="h-11 w-11 shrink-0 rounded-[13px] bg-ink grid place-items-center text-gold">${ICONS[icon]}</div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-bold tracking-[0.15em] text-sage">${label}</p>
+          <p class="mt-1 text-[19px] font-semibold leading-snug">${big}</p>
+          <p class="mt-0.5 text-sm leading-relaxed text-sage">${sub}</p>
+        </div>
       </div>`;
     }
 
@@ -258,43 +281,48 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
       const extra = kg - hi;
       const heightTxt = `${ft} ft ${inch} in`;
 
-      let weightLine: string;
-      if (extra > 0) weightLine = `Aap ki height (${heightTxt}) ke hisaab se. Aap abhi <b>${kg} kg</b> par hain, yaani <b>~${extra} kg zyada</b>.`;
-      else if (kg < lo) weightLine = `Aap ki height (${heightTxt}) ke hisaab se. Aap abhi <b>${kg} kg</b> par hain, jo healthy range se kam hai. Sahi khaane aur strength training se fayda hoga.`;
-      else weightLine = `Aap ki height (${heightTxt}) ke hisaab se. Mashallah, aap abhi <b>${kg} kg</b> par hain, yaani healthy range mein.`;
+      // where the person sits on a simple scale
+      const min = Math.min(lo - 8, kg - 6), max = Math.max(hi + 8, kg + 6);
+      const pct = (v: number) => Math.max(0, Math.min(100, ((v - min) / (max - min)) * 100));
+      let status: string;
+      if (extra > 0) status = `Aap abhi <b>${kg} kg</b> par hain, yaani <b>~${extra} kg zyada</b>.`;
+      else if (kg < lo) status = `Aap abhi <b>${kg} kg</b> par hain, healthy range se thoda kam.`;
+      else status = `Mashallah, aap <b>${kg} kg</b> par healthy range mein hain.`;
+
+      let target: string;
+      if (extra >= 8) target = '120 din mein <b>8–10 kg</b> kam ho sakta hai';
+      else if (extra >= 3) target = `120 din mein <b>~${extra} kg</b> kam karke healthy range`;
+      else target = 'Ab focus <b>fitness, strength aur energy</b> par';
 
       const need = Math.round(kg * 0.035 * 10) / 10;
       const drink = Number(answers.paani);
-      const water = drink >= need
-        ? `Aap ki body ko roz <b>~${need} litre</b> paani chahiye, aur aap kaafi paani peete hain. Badhiya!`
-        : `Aap ki body ko roz <b>~${need} litre</b> paani chahiye. Aap sirf <b>~${drink} litre</b> peete hain.`;
+      const waterOk = drink >= need;
 
-      const sitting = 'Sirf zyada baithne se saal bhar mein <b>5–7 kg tak</b> extra wazan jud sakta hai.';
-      const work: Record<string, string> = {
-        desk: `Aap din mein 8+ ghante baithte hain. ${sitting}`,
-        student: `Padhai mein ghanton baithna hota hai. ${sitting}`,
-        business: `Dukaan ya business mein aksar ghanton baithna hota hai. ${sitting}`,
-        ghar: 'Ghar ka kaam din bhar thakaata hai, lekin body ise jaldi aadat bana leti hai. Isi liye thakaan ke baawajood wazan kam nahi hota.',
-        field: 'Aap din bhar chalte-phirte hain, ye achhi baat hai. Aap ke liye asli farq khaane se aayega.',
+      const workMap: Record<string, [string, string, boolean, string]> = {
+        desk: ['8+ ghante baithna', 'Sirf zyada baithne se saal mein 5–7 kg tak extra wazan jud sakta hai.', false, 'DHYAAN DEIN'],
+        student: ['Ghanton baith kar padhai', 'Sirf zyada baithne se saal mein 5–7 kg tak extra wazan jud sakta hai.', false, 'DHYAAN DEIN'],
+        business: ['Dukaan par ghanton baithna', 'Sirf zyada baithne se saal mein 5–7 kg tak extra wazan jud sakta hai.', false, 'DHYAAN DEIN'],
+        ghar: ['Din bhar ghar ka kaam', 'Body ise aadat bana leti hai, isliye thakaan ke baawajood wazan kam nahi hota.', false, 'DHYAAN DEIN'],
+        field: ['Din bhar chalna-phirna', 'Achhi baat hai. Aap ke liye asli farq khaane se aayega.', true, 'ACHHA'],
       };
+      const [workBig, workSub, workOk, workTag] = workMap[answers.kaam] || workMap.desk;
 
       const cups = Number(answers.chai);
-      let chai: string;
-      if (cups === 0) chai = 'Aap shakkar wali chai nahi peete. Ye aap ke wazan ke liye bahut achhi aadat hai!';
-      else {
-        const sugarKg = Math.round((cups * 2 * 4 * 365) / 1000);
-        const fatKg = Math.round((cups * 2 * 4 * 365 * 4) / 7700);
-        chai = `Aap ki chai se saal bhar mein <b>~${sugarKg} kilo shakkar</b> body mein jaati hai. Akele ye shakkar <b>~${fatKg} kg wazan</b> badha sakti hai.`;
-      }
+      const sugarKg = Math.round((cups * 2 * 4 * 365) / 1000);
+      const fatKg = Math.round((cups * 2 * 4 * 365 * 4) / 7700);
+      const sleepH = Number(answers.neend);
+      const sleepTxt: Record<string, string> = { '4.5': '5 ghante se kam', '5.5': '5–6 ghante', '7.5': '7–8 ghante', '8.5': '8+ ghante' };
 
-      const sleep = Number(answers.neend) < 7
-        ? 'Kam neend se bhook badhti hai. Kam sone wale aksar zyada khaate hain, aur saal bhar mein ye <b>5 kg tak</b> ho sakta hai.'
-        : 'Aap ki neend achhi hai. Poori neend fat loss mein bahut madad karti hai.';
-
-      let target: string;
-      if (extra >= 8) target = 'Safe tareeqe se <b>120 din mein 8–10 kg</b> kam ho sakta hai.';
-      else if (extra >= 3) target = `Safe tareeqe se <b>120 din mein ~${extra} kg</b> kam karke aap healthy range mein aa sakte hain.`;
-      else target = 'Aap healthy range ke kareeb hain. Ab focus <b>fitness, strength aur energy</b> par.';
+      const rows = [
+        row('drop', 'PAANI', `~${drink} L roz`, waterOk ? `Body ko ~${need} L chahiye. Aap kaafi paani peete hain.` : `Aap ki body ko roz ~${need} L chahiye.`, waterOk, waterOk ? 'ACHHA' : 'KAM', 0.7),
+        row('clock', 'KAAM', workBig, workSub, workOk, workTag, 0.82),
+        cups === 0
+          ? row('chai', 'CHAI', 'Shakkar wali chai nahi', 'Wazan ke liye bahut achhi aadat hai.', true, 'ACHHA', 0.94)
+          : row('chai', 'CHAI', `~${sugarKg} kg shakkar saal mein`, `Akele ye shakkar ~${fatKg} kg wazan badha sakti hai.`, false, 'ZYADA', 0.94),
+        sleepH < 7
+          ? row('moon', 'NEEND', sleepTxt[answers.neend], 'Kam neend se bhook badhti hai. Saal mein 5 kg tak ho sakta hai.', false, 'KAM', 1.06)
+          : row('moon', 'NEEND', sleepTxt[answers.neend], 'Poori neend fat loss mein bahut madad karti hai.', true, 'ACHHA', 1.06),
+      ].join('');
 
       const wa = root.dataset.wa;
       const msg = `Assalamu alaikum Awais bhai, maine Fat to Fit health check kiya.\nNaam: ${name}\nHeight: ${heightTxt}\nWazan: ${kg} kg\nHealthy wazan: ${lo}–${hi} kg\nMujhe apna personal plan chahiye.`;
@@ -303,24 +331,37 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
       document.getElementById('hc-result')!.innerHTML = `
         <p class="font-display tracking-[0.25em] text-sm text-gold hc-up">FAT TO FIT · HEALTH REPORT</p>
         <h2 class="mt-3 font-display uppercase text-4xl leading-[1.08] hc-up">${esc(name)}, ye raha <span class="text-gold">aap ka report</span></h2>
-        <div class="mt-5 flex flex-col gap-4">
-          <div class="hc-pop rounded-[20px] bg-ivory text-ink p-5">
-            <div class="flex justify-between items-center gap-3">
-              <p class="text-[13px] font-bold tracking-[0.15em] text-gold-deep">AAP KA HEALTHY WAZAN</p>
-              <div class="h-11 w-11 shrink-0 rounded-[13px] bg-ink grid place-items-center text-gold">${ICONS.scale}</div>
+
+        <div class="hc-pop mt-6 rounded-[22px] bg-ivory text-ink p-5">
+          <div class="flex justify-between items-start gap-3">
+            <div>
+              <p class="text-[12px] font-bold tracking-[0.15em] text-gold-deep">AAP KA HEALTHY WAZAN</p>
+              <p class="mt-1 font-display text-5xl leading-none">${lo}–${hi} <span class="text-2xl">KG</span></p>
+              <p class="mt-1.5 text-xs font-semibold text-moss">Height ${heightTxt} ke hisaab se</p>
             </div>
-            <p class="font-display text-[44px] leading-tight">${lo}–${hi} KG</p>
-            <p class="text-[15px] leading-relaxed">${weightLine}</p>
+            <div class="h-11 w-11 shrink-0 rounded-[13px] bg-ink grid place-items-center text-gold">${ICONS.scale}</div>
           </div>
-          ${card('drop', 'PAANI', water, 0.6)}
-          ${card('clock', 'AAP KA KAAM', work[answers.kaam] || work.desk, 0.75)}
-          ${card('chai', 'CHAI', chai, 0.9)}
-          ${card('moon', 'NEEND', sleep, 1.05)}
-          ${card('target', 'AAP KA TARGET', target, 1.2, true)}
-          <p class="hc-up mt-2 text-center text-[17px] font-semibold leading-snug" style="animation-delay:1.4s">Ye sab theek kaise karna hai? Aap ke routine ke hisaab se plan, Awais ke saath.</p>
-          <a href="${waUrl}" target="_blank" rel="noopener" class="hc-cta hc-press hc-up block text-center rounded-2xl bg-gold text-ink font-bold text-lg py-[18px]" style="animation-delay:1.5s">WhatsApp par result bhejein →</a>
-          <p class="text-center text-xs leading-relaxed text-sage">Ye andaza hai; asli plan aap ki body ke hisaab se banega. Ye medical advice nahi hai.</p>
-          <button type="button" id="hc-again" class="text-center text-gold font-semibold text-sm py-2">Dobara karein</button>
+          <div class="mt-6 relative h-2.5 rounded-full bg-[#e2dccd]">
+            <div class="absolute inset-y-0 rounded-full bg-[#7fb48f]" style="left:${pct(lo)}%;right:${100 - pct(hi)}%"></div>
+            <div class="absolute -top-[7px] h-6 w-6 -ml-3 rounded-full bg-ink border-[3px] border-gold" style="left:${pct(kg)}%"></div>
+          </div>
+          <div class="mt-2 flex justify-between text-[11px] font-semibold text-moss"><span>${min} kg</span><span class="text-[#3d7a50]">Healthy</span><span>${max} kg</span></div>
+          <p class="mt-4 text-[15px] leading-relaxed">${status}</p>
+          <div class="mt-4 pt-4 border-t border-ink/10 flex items-center gap-3">
+            <div class="h-9 w-9 shrink-0 rounded-[11px] bg-ink grid place-items-center text-gold">${ICONS.target}</div>
+            <p class="text-[15px] leading-snug"><span class="font-bold text-gold-deep">TARGET:</span> ${target}</p>
+          </div>
+        </div>
+
+        <p class="eyebrow mt-9 hc-up" style="animation-delay:.6s">Aap ki aadatein</p>
+        <div class="mt-3 rounded-[22px] bg-forest px-4 py-3 divide-y divide-gold/10">${rows}</div>
+
+        <div class="hc-up mt-9 text-center" style="animation-delay:1.25s">
+          <p class="font-display uppercase text-[28px] leading-tight">Ye sab theek <span class="text-gold">kaise karein?</span></p>
+          <p class="mt-2 text-[15px] text-sage">Aap ke routine ke hisaab se personal plan, Awais ke saath.</p>
+          <a href="${waUrl}" target="_blank" rel="noopener" class="hc-cta hc-press mt-6 block rounded-2xl bg-gold text-ink font-bold text-lg py-[18px]">WhatsApp par result bhejein →</a>
+          <p class="mt-4 text-xs leading-relaxed text-sage">Ye andaza hai, medical advice nahi. Asli plan aap ki body ke hisaab se banega.</p>
+          <button type="button" id="hc-again" class="mt-3 text-gold font-semibold text-sm py-2">Dobara karein</button>
         </div>`;
       document.getElementById('hc-again')!.addEventListener('click', () => {
         root.querySelectorAll('[aria-pressed]').forEach((o) => o.setAttribute('aria-pressed', 'false'));
