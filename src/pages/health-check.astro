@@ -106,15 +106,19 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
 
         {q.id === 'wazan' && (
           <div class="mt-9 hc-up hc-d2">
-            <div class="flex items-center gap-3.5">
-              <button type="button" data-kg="-1" aria-label="Wazan kam karein" class="hc-opt h-14 w-14 shrink-0 rounded-2xl bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">−</button>
-              <div class="flex-1 text-center rounded-2xl bg-forest border-2 border-gold py-3">
-                <label for="hc-kg" class="block text-[13px] font-semibold text-sage">Wazan (kg)</label>
-                <input id="hc-kg" type="number" inputmode="numeric" min="30" max="200" value="70" class="w-full bg-transparent text-center font-display text-4xl text-ivory outline-none" />
+            <div class="flex items-center justify-center gap-4">
+              <button type="button" data-kg="-1" aria-label="1 kg kam" class="hc-opt h-12 w-12 shrink-0 rounded-full bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">−</button>
+              <div class="flex items-baseline justify-center gap-2 w-40">
+                <label for="hc-kg" class="sr-only">Wazan (kg)</label>
+                <input id="hc-kg" type="number" inputmode="numeric" min="35" max="160" value="70" class="w-24 bg-transparent text-right font-display text-6xl text-ivory outline-none rounded-lg" />
+                <span class="font-display text-2xl text-gold">KG</span>
               </div>
-              <button type="button" data-kg="1" aria-label="Wazan zyada karein" class="hc-opt h-14 w-14 shrink-0 rounded-2xl bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">+</button>
+              <button type="button" data-kg="1" aria-label="1 kg zyada" class="hc-opt h-12 w-12 shrink-0 rounded-full bg-forest border-[1.5px] border-[#2c5546] text-gold text-2xl font-bold">+</button>
             </div>
-            <p class="mt-4 text-center text-sm text-sage">Andaza bhi chalega.</p>
+            <label for="hc-kg-range" class="sr-only">Wazan slider</label>
+            <input id="hc-kg-range" type="range" min="35" max="160" step="1" value="70" class="mt-8 w-full" />
+            <div class="mt-2 flex justify-between text-xs font-semibold text-sage"><span>35 kg</span><span>160 kg</span></div>
+            <p class="mt-5 text-center text-sm text-sage">Slider khiskaiye, ya number par tap karke likhiye. Andaza bhi chalega.</p>
           </div>
         )}
 
@@ -168,6 +172,12 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
     #hc .hc-wave { animation: hc-wave 2.2s ease-in-out infinite; transform-box: view-box; transform-origin: 14px 20px; }
     #hc input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
     #wa-float { display: none; }
+    #hc-kg-range { -webkit-appearance: none; appearance: none; height: 10px; border-radius: 999px; outline: none; cursor: pointer;
+      background: linear-gradient(to right, #C9A75F var(--p, 28%), #12342A var(--p, 28%)); }
+    #hc-kg-range::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #C9A75F; border: 5px solid #0B2219; box-shadow: 0 0 0 2px #C9A75F, 0 4px 14px rgba(0,0,0,.4); transition: transform .15s; }
+    #hc-kg-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+    #hc-kg-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #C9A75F; border: 5px solid #0B2219; box-shadow: 0 0 0 2px #C9A75F; }
+    #hc-kg-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px #C9A75F, 0 0 0 8px rgba(201,167,95,.3); }
     @media (prefers-reduced-motion: reduce) { #hc *, #hc *::before { animation: none !important; transition: none !important; } }
   </style>
 
@@ -210,7 +220,7 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
       if (id === 'wazan') {
         const kg = document.getElementById('hc-kg') as HTMLInputElement;
         const v = Math.round(Number(kg.value));
-        if (!v || v < 30 || v > 200) { shake(kg.parentElement!); return; }
+        if (!v || v < 35 || v > 160) { shake(kg.parentElement!); return; }
         answers.wazan = String(v);
       }
       if (current + 1 === steps.length - 1) renderResult();
@@ -231,13 +241,22 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
       });
     });
 
+    const kgInput = document.getElementById('hc-kg') as HTMLInputElement;
+    const kgRange = document.getElementById('hc-kg-range') as HTMLInputElement;
+    function setKg(v: number, from?: 'input' | 'range') {
+      const c = Math.min(160, Math.max(35, Math.round(v)));
+      if (from !== 'input') kgInput.value = String(c);
+      if (from !== 'range') kgRange.value = String(c);
+      kgRange.style.setProperty('--p', `${((c - 35) / (160 - 35)) * 100}%`);
+    }
+    kgRange.addEventListener('input', () => setKg(Number(kgRange.value), 'range'));
+    kgInput.addEventListener('input', () => { const v = Number(kgInput.value); if (v >= 35 && v <= 160) setKg(v, 'input'); });
+    kgInput.addEventListener('blur', () => setKg(Number(kgInput.value) || 70));
+    kgInput.addEventListener('focus', () => kgInput.select());
     root.querySelectorAll<HTMLButtonElement>('[data-kg]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const kg = document.getElementById('hc-kg') as HTMLInputElement;
-        const v = Math.min(200, Math.max(30, (Number(kg.value) || 70) + Number(btn.dataset.kg)));
-        kg.value = String(v);
-      });
+      btn.addEventListener('click', () => setKg((Number(kgInput.value) || 70) + Number(btn.dataset.kg)));
     });
+    setKg(70);
 
     const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
