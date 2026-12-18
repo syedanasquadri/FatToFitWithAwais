@@ -15,7 +15,6 @@ const included = [
   ['Weekly personal feedback', 'Har hafte aap ki progress dekh ke personal voice note.'],
   ['1-on-1 consultations', 'Phone ya video, jaise aap ko aasaan lage.'],
   ['WhatsApp support', 'Sawal ho to seedha message karo.'],
-  ['Private group', 'Batch ke saath motivation. Behno ka group alag.'],
   ['Ramzan plan', 'Roze ke saath bhi progress.'],
 ];
 const forWho = [
@@ -34,17 +33,17 @@ const faqs = [
   ['Payment kaise hoga?', 'UPI ya bank transfer. Pehla mahina ₹1,499, aur continue karo to agle 3 mahine ₹8,999. Koi hidden charge nahi.'],
 ];
 ---
-<Base title={`Fat to Fit Challenge | ${NAME}`} description="1-on-1 online fat loss coaching by Syed Awais Quadri. Pehla mahina sirf ₹1,499. Ghar ke khaane ke saath, safe aur sustainable. January 4 se shuru, sirf 20 seats.">
+<Base title={`Fat to Fit Challenge | ${NAME}`} description="1-on-1 online fat loss coaching by Syed Awais Quadri. Pehla mahina sirf ₹1,499. Ghar ke khaane ke saath, safe aur sustainable. Limited seats.">
 
   <!-- HERO -->
   <section class="relative overflow-hidden">
     <div class="mx-auto max-w-6xl px-5 pt-14 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
       <div>
-        <p class="eyebrow">January 4 batch · Sirf 20 seats</p>
+        <p class="eyebrow">1-on-1 coaching · Limited seats</p>
         <h1 class="mt-6 font-display uppercase leading-[0.95] text-[56px] sm:text-7xl md:text-[96px] tracking-wide">Fat to Fit<br /><span class="text-gold">Challenge</span></h1>
         <p class="mt-8 text-xl md:text-2xl text-ivory/90 max-w-xl leading-snug">Main ne 3 mahine mein 20 kg kam kiya. <span class="text-gold">Ab aap ki baari.</span></p>
         <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sage text-sm">
-          <span>Pehla mahina sirf ₹1,499</span><span aria-hidden="true">·</span><span>Sirf 20 seats</span><span aria-hidden="true">·</span><span>January 4 se shuru</span>
+          <span>Pehla mahina sirf ₹1,499</span><span aria-hidden="true">·</span><span>Limited seats</span><span aria-hidden="true">·</span><span>1-on-1 coaching</span>
         </div>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-10">WhatsApp karo <span aria-hidden="true">→</span></a>
       </div>
@@ -160,7 +159,7 @@ const faqs = [
       <p class="text-[13px] tracking-[0.25em] uppercase text-gold-deep font-medium">Behno ke liye</p>
       <h2 class="mt-5 font-display uppercase text-5xl md:text-7xl tracking-wide leading-none">Aap ki privacy,<br />aap ki marzi</h2>
       <div class="mt-12 grid sm:grid-cols-2 gap-4 text-left">
-        {['Koi photo nahi, jab tak aap na chahein', 'Video call nahi, sirf aap ki marzi', 'Alag private group', 'Ghar pe workout, ghar ka khaana'].map((p) => (
+        {['Koi photo nahi, jab tak aap na chahein', 'Video call nahi, sirf aap ki marzi', 'Ghar pe workout, ghar ka khaana'].map((p) => (
           <div class="flex gap-4 items-start rounded-2xl border border-ink/15 bg-white/50 p-5">
             <svg aria-hidden="true" class="mt-0.5 shrink-0 text-gold-deep" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6" /></svg>
             <span class="text-lg">{p}</span>
@@ -175,13 +174,13 @@ const faqs = [
   <section id="price">
     <div class="mx-auto max-w-5xl px-5 py-20 md:py-28">
       <div class="text-center">
-        <p class="eyebrow">January 4 batch · Sirf 20 seats</p>
+        <p class="eyebrow">1-on-1 coaching · Limited seats</p>
         <h2 class="mt-5 font-display uppercase text-5xl md:text-6xl tracking-wide leading-none">Pehle try karo, <span class="text-gold">phir decide karo</span></h2>
       </div>
       <div class="mt-14 grid md:grid-cols-2 gap-6">
         <div class="relative rounded-3xl border-2 border-gold bg-forest p-9">
           <span class="absolute -top-3 left-9 bg-gold text-ink text-xs font-semibold tracking-wider uppercase rounded-full px-3 py-1">Pehla mahina</span>
-          <p class="text-sage">January 4 se shuru</p>
+          <p class="text-sage">Aaj hi shuru karein</p>
           <p class="mt-4 font-display text-6xl text-gold">₹1,499</p>
           <ul class="mt-6 space-y-2 text-ivory/90">
             <li>Personal diet aur workout plan</li>
@@ -247,7 +246,7 @@ const faqs = [
     <div class="mx-auto max-w-4xl px-5 py-24 md:py-32 text-center">
       <div class="hairline mx-auto"></div>
       <h2 class="mt-10 font-display uppercase text-5xl md:text-7xl tracking-wide leading-none">₹1,499 mein<br /><span class="text-gold">shuru karein?</span></h2>
-      <p class="mt-8 text-lg text-sage">January 4 batch mein sirf 20 seats. WhatsApp karo, main khud jawab dunga.</p>
+      <p class="mt-8 text-lg text-sage">Seats limited hain. WhatsApp karo, main khud jawab dunga.</p>
       <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-10">WhatsApp pe baat karo <span aria-hidden="true">→</span></a>
     </div>
   </section>
