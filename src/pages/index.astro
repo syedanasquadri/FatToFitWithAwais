@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { NAME, WHATSAPP_URL } from '../consts';
 
 const steps = [
-  { n: '01', t: 'Pehla mahina', d: 'Sirf ₹1,499: personal plan, har hafte ek nayi aadat, hafte mein 3 workouts.' },
+  { n: '01', t: 'Pehla mahina', d: 'Personal plan, har hafte ek nayi aadat, hafte mein 3 workouts.' },
   { n: '02', t: 'Review call', d: 'Mahine ke end mein progress dekhenge: wazan, inches, energy. Phir aap decide karo.' },
   { n: '03', t: 'Ramzan support', d: 'Suhoor, iftar aur workout ka special plan, taaki progress ruke nahi.' },
   { n: '04', t: 'Agle 3 mahine', d: 'Stronger workouts, tighter plan, aur final results.' },
@@ -33,19 +33,20 @@ const faqs = [
   ['Payment kaise hoga?', 'UPI ya bank transfer. Pehla mahina ₹1,499, aur continue karo to agle 3 mahine ₹8,999. Koi hidden charge nahi.'],
 ];
 ---
-<Base title={`Fat to Fit Challenge | ${NAME}`} description="1-on-1 online fat loss coaching by Syed Awais Quadri. Pehla mahina sirf ₹1,499. Ghar ke khaane ke saath, safe aur sustainable. Limited seats.">
+<Base title={`Fat to Fit Challenge | ${NAME}`} description="1-on-1 online fat loss coaching by Syed Awais Quadri. Ghar ke khaane ke saath, safe aur sustainable. Limited seats.">
 
   <!-- HERO -->
   <section class="relative overflow-hidden">
     <div class="mx-auto max-w-6xl px-5 pt-14 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
       <div>
-        <p class="eyebrow">1-on-1 coaching · Limited seats</p>
-        <h1 class="mt-6 font-display uppercase leading-[0.95] text-[56px] sm:text-7xl md:text-[96px] tracking-wide">Fat to Fit<br /><span class="text-gold">Challenge</span></h1>
-        <p class="mt-8 text-xl md:text-2xl text-ivory/90 max-w-xl leading-snug">Main ne 3 mahine mein 20 kg kam kiya. <span class="text-gold">Ab aap ki baari.</span></p>
-        <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sage text-sm">
-          <span>Pehla mahina sirf ₹1,499</span><span aria-hidden="true">·</span><span>Limited seats</span><span aria-hidden="true">·</span><span>1-on-1 coaching</span>
+        <p class="eyebrow">Fat to Fit Challenge</p>
+        <h1 class="mt-5 font-display uppercase leading-[1.02] text-[44px] sm:text-6xl md:text-[76px] tracking-wide">Ghar ka khaana khaate hue <span class="text-gold">wazan kam karo</span></h1>
+        <p class="mt-6 text-lg md:text-2xl text-ivory/90 max-w-xl leading-snug">Main ne 3 mahine mein 20 kg kam kiya. <span class="text-gold">Ab aap ki baari.</span></p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold">WhatsApp karo <span aria-hidden="true">→</span></a>
+          <a href="/health-check" class="btn-ghost">Free health check · 1 minute</a>
         </div>
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-10">WhatsApp karo <span aria-hidden="true">→</span></a>
+        <p class="mt-5 text-sage text-sm">1-on-1 coaching · Limited seats</p>
       </div>
       <div class="relative">
         <div class="absolute -inset-3 border border-gold/30 rounded-[28px]" aria-hidden="true"></div>
@@ -245,7 +246,7 @@ const faqs = [
   <section>
     <div class="mx-auto max-w-4xl px-5 py-24 md:py-32 text-center">
       <div class="hairline mx-auto"></div>
-      <h2 class="mt-10 font-display uppercase text-5xl md:text-7xl tracking-wide leading-none">₹1,499 mein<br /><span class="text-gold">shuru karein?</span></h2>
+      <h2 class="mt-10 font-display uppercase text-5xl md:text-7xl tracking-wide leading-none">Aaj se<br /><span class="text-gold">shuru karein?</span></h2>
       <p class="mt-8 text-lg text-sage">Seats limited hain. WhatsApp karo, main khud jawab dunga.</p>
       <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn-gold mt-10">WhatsApp pe baat karo <span aria-hidden="true">→</span></a>
     </div>
