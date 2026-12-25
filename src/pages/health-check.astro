@@ -325,7 +325,7 @@ const iconsJson = JSON.stringify(Object.fromEntries(['scale', 'drop', 'clock', '
       ].join('');
 
       const wa = root.dataset.wa;
-      const msg = `Assalamu alaikum Awais bhai, maine Fat to Fit health check kiya.\nNaam: ${name}\nHeight: ${heightTxt}\nWazan: ${kg} kg\nHealthy wazan: ${lo}–${hi} kg\nMujhe apna personal plan chahiye.`;
+      const msg = `Hello Awais bhai, maine Fat to Fit health check kiya.\nNaam: ${name}\nHeight: ${heightTxt}\nWazan: ${kg} kg\nHealthy wazan: ${lo}–${hi} kg\nMujhe apna personal plan chahiye.`;
       const waUrl = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
 
       document.getElementById('hc-result')!.innerHTML = `
